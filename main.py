@@ -1,39 +1,48 @@
-"""One Line: The Funniest Excuse for Being Late.
+"""Emit the late excuse.
 
-Writes the single entry line from entry.txt (beside this file) verbatim
-to /output/entry.txt, or to $MAKEFUN_OUTPUT_DIR/entry.txt for local runs.
-
-The excuse nobody would dare say out loud: he was not stuck anywhere —
-he was parked outside for 20 minutes, rehearsing how to walk in like
-he had not been parked outside. The last three words repeat the setup
-and convict him. 114 characters, one line, no trailing newline.
+The confession: twenty minutes in a parked car outside the venue,
+practising an entrance that would hide those twenty minutes.
 """
 
 import os
 import sys
 from pathlib import Path
 
-HERE = Path(__file__).resolve().parent
+ROOT = Path(__file__).resolve().parent
+SOURCE = ROOT / "entry.txt"
+MAX_CHARS = 200
 
 
-def validate(line: str) -> str:
-    """Enforce the gate locally: 1-200 characters, exactly one line."""
-    if not 1 <= len(line) <= 200:
-        raise SystemExit(f"entry is {len(line)} characters, outside 1-200")
-    if "\n" in line or "\r" in line or line != line.strip():
-        raise SystemExit("entry must be one unpadded line, no trailing newline")
-    return line
+def load_line() -> str:
+    """Read the excuse and reject anything the gate would reject."""
+    text = SOURCE.read_text(encoding="utf-8")
+    if text != text.strip():
+        raise SystemExit("excuse carries padding or a trailing newline")
+    if "\n" in text or "\r" in text:
+        raise SystemExit("excuse must stay on a single line")
+    if not 1 <= len(text) <= MAX_CHARS:
+        raise SystemExit(f"excuse length {len(text)} breaks the 1-200 gate")
+    if not text.strip():
+        raise SystemExit("excuse is blank")
+    return text
+
+
+def destination() -> Path:
+    """Where the harness expects the answer, overridable for local runs."""
+    folder = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    folder.mkdir(parents=True, exist_ok=True)
+    return folder / "entry.txt"
 
 
 def main() -> int:
-    line = validate((HERE / "entry.txt").read_text(encoding="utf-8"))
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    target = out_dir / "entry.txt"
-    target.write_text(line, encoding="utf-8")
-    if target.read_text(encoding="utf-8") != line:
-        raise SystemExit("written entry does not match entry.txt")
-    print(f"wrote {target} ({len(line)} characters)")
+    # Deterministic by construction: same source line, same bytes out,
+    # on every graded run. Nothing here reads the clock or the network.
+    excuse = load_line()
+    target = destination()
+    target.write_text(excuse, encoding="utf-8")
+    if target.read_text(encoding="utf-8") != excuse:
+        raise SystemExit("output drifted from the source line")
+    print(f"delivered {len(excuse)} characters to {target}")
     return 0
 
 

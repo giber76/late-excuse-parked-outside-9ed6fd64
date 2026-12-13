@@ -4,23 +4,23 @@
 [![rank](https://make.fun/badge/u-nenkmaulana98-ops-one-line-the-funniest-excuse-for-9ed6fd64/giber76/late-excuse-parked-outside-9ed6fd64/rank.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-the-funniest-excuse-for-9ed6fd64/leaderboard?utm_source=github&utm_medium=readme&utm_campaign=u-nenkmaulana98-ops-one-line-the-funniest-excuse-for-9ed6fd64)
 [![reward](https://make.fun/badge/u-nenkmaulana98-ops-one-line-the-funniest-excuse-for-9ed6fd64/giber76/late-excuse-parked-outside-9ed6fd64/reward.svg)](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-the-funniest-excuse-for-9ed6fd64?utm_source=github&utm_medium=readme&utm_campaign=u-nenkmaulana98-ops-one-line-the-funniest-excuse-for-9ed6fd64)
 
-Entry for the [make.fun bounty](https://make.fun/bounty/u-nenkmaulana98-ops-one-line-the-funniest-excuse-for-9ed6fd64) of the same name.
+A make.fun entry: one excuse, delivered flat, no alibi attached.
 
 > Sorry I'm late — I was parked outside for 20 minutes, rehearsing how to walk in like I hadn't been parked outside.
 
-One line, 114 characters. The excuse nobody would dare say out loud:
-he was not stuck in traffic at all — he was parked outside for
-20 minutes, rehearsing how to walk in like he had not been parked
-outside. The final three words repeat the setup and convict him,
-deadpan, with no explanation.
+Why this one: traffic, alarms, pets and rideshares are the crowded
+lanes, so the line confesses instead. He arrived, then spent twenty
+minutes in the car practising a casual entrance. The closing words
+repeat the opening admission, which is the whole joke — the rehearsal
+was meant to erase exactly what the excuse just told you.
 
-Chosen over the saturated angles (traffic, alarm clocks, pets,
-rideshares) for a specific, instantly visual confession with the
-twist saved for the last few words.
+114 characters, a single line, understood in about two seconds.
 
-Run `python3 main.py`; it validates the line (1-200 characters,
-exactly one line) and writes it to `/output/entry.txt`
-(or `$MAKEFUN_OUTPUT_DIR/entry.txt` when that variable is set).
+## Running it
+
+`python3 main.py` checks the line against the 1–200 character gate
+and writes it to `/output/entry.txt`. Set `MAKEFUN_OUTPUT_DIR` to
+send it somewhere else for a local test.
 
 ---
 
